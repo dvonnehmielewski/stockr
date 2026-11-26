@@ -1,0 +1,49 @@
+# Stockr configuration. Every key is optional; omitted keys use the defaults in
+# stockr/config.py. Run with:  stockr run-all --config config/default.toml
+
+out_dir = "results"
+
+[data]
+source = "auto"            # auto (Yahoo, fall back to sp500.csv) | yahoo | csv
+start = "1990-01-01"
+price_ticker = "^GSPC"
+fred_release_lag_days = 1
+
+[data.yahoo_aux]
+vix = "^VIX"
+vix3m = "^VIX3M"
+tnx = "^TNX"
+irx = "^IRX"
+
+[data.fred]
+baa10y = "BAA10Y"
+hy_oas = "BAMLH0A0HYM2"
+t10y3m = "T10Y3M"
+
+[task]
+direction_horizon = 5
+vol_horizon = 21
+
+[backtest]
+test_start = "2005-01-01"
+retrain_every = 126
+retune_every = 4
+cv_folds = 4
+embargo_days = 10
+min_train_days = 2520
+
+[model]
+direction_models = ["logit", "rf", "hgb", "xgb"]
+vol_models = ["ewma", "har", "ridge", "hgb", "xgb"]
+direction_primary = "hgb"
+vol_primary = "har"        # pre-registered; chosen before seeing out-of-sample results
+
+[portfolio]
+target_vol = 0.15
+max_leverage = 1.5
+cost_bps = 5.0
+bearish_weight = 0.5
+
+[eval]
+n_bootstrap = 1000
+mean_block = 21

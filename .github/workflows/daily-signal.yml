@@ -1,0 +1,36 @@
+# Every weekday after the US close: refresh data, retrain on all history,
+# and append today's signal to signals/log.csv. The log is a timestamped,
+# tamper-evident record of live (not backtested) predictions.
+name: daily-signal
+
+on:
+  schedule:
+    - cron: "35 22 * * 1-5"     # 22:35 UTC, after the 4pm ET close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: market-data-${{ github.run_id }}
+          restore-keys: market-data-
+      - run: pip install -e .
+      - run: stockr predict --source yahoo --log
+      - name: Commit signal
+        run: |
+          git config user.name "stockr-bot"
+          git config user.email "stockr-bot@users.noreply.github.com"
+          git add signals/log.csv
+          git diff --cached --quiet || git commit -m "signal: $(date -u +%F)"
+          git push
