@@ -54,7 +54,8 @@ def cmd_predict(cfg, source, log: bool):
     row = {"as_of": str(last.index[0].date()), "close": round(float(md.prices["Close"].iloc[-1]), 2),
            "p_up_5d": round(p_up, 4), "base_rate": round(thr, 4),
            "vol_forecast_21d": round(vol, 4), "target_weight": round(w, 3),
-           "price_source": md.sources["prices"]}
+           "price_source": md.sources["prices"],
+           "sources_loaded": len(md.sources)}
     print(json.dumps(row, indent=2))
     if log:
         path = Path("signals/log.csv")
@@ -80,10 +81,12 @@ def main(argv=None):
     if a.out_dir:
         cfg.out_dir = a.out_dir
     if a.command == "quality":
-        return cmd_quality(cfg, a.source)
-    if a.command == "run-all":
-        return cmd_run_all(cfg, a.source)
-    return cmd_predict(cfg, a.source, a.log)
+        cmd_quality(cfg, a.source)
+    elif a.command == "run-all":
+        cmd_run_all(cfg, a.source)
+    else:
+        cmd_predict(cfg, a.source, a.log)
+    return 0   # console script passes this to sys.exit; any non-int would mean failure
 
 
 if __name__ == "__main__":

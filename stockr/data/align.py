@@ -12,7 +12,11 @@ from pandas.tseries.offsets import BDay
 
 def align_asof(trading_index: pd.DatetimeIndex, series: pd.Series, lag_bdays: int = 0,
                max_staleness_days: int = 10) -> pd.Series:
+    # Normalize datetime resolution: cached CSVs, yfinance and FRED can each come back
+    # as datetime64[s], [us] or [ns], and merge_asof refuses to join mixed units.
+    trading_index = pd.DatetimeIndex(trading_index).as_unit("ns")
     s = series.dropna().sort_index()
+    s.index = pd.DatetimeIndex(s.index).as_unit("ns")
     if s.empty:
         return pd.Series(index=trading_index, dtype=float, name=series.name)
     avail = s.copy()

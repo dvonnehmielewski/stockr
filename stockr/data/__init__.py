@@ -25,6 +25,13 @@ def _log(msg: str) -> None:
     print(f"[stockr] {msg}")
 
 
+def _warn(msg: str) -> None:
+    """Loud on GitHub Actions (shows as a yellow annotation), plain elsewhere."""
+    import os
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "[stockr] WARNING "
+    print(f"{prefix}{msg}")
+
+
 def _load_prices(cfg: Config, store: Store, source: str) -> tuple[pd.DataFrame, str]:
     d = cfg.data
     if source == "csv":
@@ -50,14 +57,14 @@ def _load_aux(cfg: Config, store: Store, index: pd.DatetimeIndex) -> tuple[pd.Da
             cols[name] = align_asof(index, raw["Close"].rename(name), lag_bdays=0)
             used[name] = f"yahoo:{t}"
         except Exception as e:  # noqa: BLE001
-            _log(f"skip {name} ({t}): {str(e)[:60]}")
+            _warn(f"skipped {name} ({t}): {str(e)[:120]}")
     for name, sid in d.fred.items():
         try:
             raw = store.get(f"fred_{sid}", partial(fetch_fred, sid), d.start)
             cols[name] = align_asof(index, raw[sid].rename(name), lag_bdays=d.fred_release_lag_days)
             used[name] = f"fred:{sid}"
         except Exception as e:  # noqa: BLE001
-            _log(f"skip {name} (FRED {sid}): {str(e)[:60]}")
+            _warn(f"skipped {name} (FRED {sid}): {str(e)[:120]}")
     return pd.DataFrame(cols, index=index), used
 
 

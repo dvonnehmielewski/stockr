@@ -6,24 +6,27 @@ answers them out of sample, with statistical tests instead of a single lucky spl
 1. **Can ML predict the *direction* of the next 5 trading days?**
 2. **Can ML forecast *volatility* over the next 21 days, and does that make a better portfolio?**
 
-![equity curves](results/figures/equity_curves.png)
+![equity curves](results-live/figures/equity_curves.png)
 
-## Headline results (out of sample, Jan 2005 to Sep 2022, after 5 bps costs)
+## Headline results (live data, out of sample, Jan 2005 to Nov 2026, after 5 bps costs)
+
+58 features from Yahoo Finance (S&P 500, VIX, VIX3M, Treasury yields) and FRED (credit spreads,
+yield curve), 44 walk-forward refits.
 
 | | Result |
 |---|---|
-| Direction, 4 models | AUC 0.496 to 0.515. **No model beats a coin flip** at 95% confidence (block-bootstrap CIs all include 0.5). |
-| Volatility, best ML model (ridge, 41 features) | **R² = 19% vs. the RiskMetrics EWMA benchmark**, Diebold-Mariano p < 0.001 |
-| Volatility targeting (HAR forecast, pre-registered) | **Sharpe 0.55 vs. 0.45** buy-and-hold, **max drawdown −42% vs. −57%**, similar return (7.8% vs. 7.2% CAGR) |
-| Direction timing (long/cash) | Sharpe 0.24. Statistically **worse** than buy-and-hold (ΔSharpe CI [−0.43, −0.003]) |
+| Direction, 4 models | AUC 0.494 to 0.513. **No model beats a coin flip** at 95% confidence (block-bootstrap CIs all include 0.5). |
+| Volatility, best ML model (ridge) | **R² = 21% vs. the RiskMetrics EWMA benchmark**, Diebold-Mariano p < 0.001. HAR-RV: 10%, p = 0.007 |
+| Volatility targeting (HAR forecast, pre-registered) | **Sharpe 0.61 vs. 0.53** buy-and-hold, **max drawdown −42% vs. −57%**, slightly higher return (8.8% vs. 8.5% CAGR) |
+| Direction timing (long/cash) | Sharpe 0.32, below buy-and-hold |
 
 The takeaway is the textbook one, reproduced honestly: short-horizon direction is close to
 unpredictable, but volatility clusters, so forecasting it and sizing positions to it cuts tail
 risk without giving up return. The Sharpe improvement from volatility targeting is positive but
-not statistically significant over 17 years (ΔSharpe +0.10, 95% CI [−0.09, +0.27]); the drawdown
-reduction is the robust part.
+not statistically significant over 22 years (ΔSharpe +0.08, 95% CI [−0.07, +0.24]); the drawdown
+reduction is the robust part. In the volatility model, VIX is now the most important feature.
 
-Full tables: [`results/REPORT.md`](results/REPORT.md) · raw numbers: [`results/metrics.json`](results/metrics.json)
+Full tables: [`results-live/REPORT.md`](results-live/REPORT.md) (live data) and [`results/REPORT.md`](results/REPORT.md) (offline, reproducible from the bundled CSV)
 
 ## What makes this more than a notebook
 
@@ -67,7 +70,7 @@ results to avoid selection bias.
 earn day *t+1*'s return; costs charged on every change in weight; volatility targeting to 15%
 annualized, capped at 1.5x leverage.
 
-**Operations**: typed TOML config, CLI, 13 tests in CI on Python 3.11/3.12, and a scheduled
+**Operations**: typed TOML config, CLI, 16 tests in CI on Python 3.11/3.12, and a scheduled
 GitHub Action that retrains after every US close and appends the live signal to
 `signals/log.csv`, a timestamped record of real (not backtested) predictions.
 
@@ -113,8 +116,9 @@ tests/
 
 ## Caveats
 
-- The committed results use the bundled `sp500.csv` (price index, **dividends excluded**, ends Sep
-  2022) and price features only. Running with live data adds the VIX, rates and credit features.
+- Returns are on the price index (**dividends excluded**) for both buy-and-hold and the strategies.
+  `results/` is the offline run on the bundled `sp500.csv` (to Sep 2022, price features only);
+  `results-live/` is the live-data run.
 - Leverage above 1x is assumed financed at zero; real borrowing costs would trim the
   volatility-targeting returns in the ~24% of days it sits at the 1.5x cap.
 - 5 bps per unit of turnover is reasonable for futures or a liquid ETF, not for retail options.
