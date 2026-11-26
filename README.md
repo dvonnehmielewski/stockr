@@ -84,6 +84,9 @@ stockr run-all --source csv          # offline, reproducible run on the bundled 
 stockr run-all --config my.toml      # override anything in config/default.toml
 ```
 
+No local setup needed for a live-data run: **Actions > research > Run workflow** runs the full
+pipeline on GitHub with Yahoo + FRED data and commits the output to `results-live/`.
+
 ## Power BI
 
 `results/predictions.csv` is one flat, typed table: date, close, realized outcomes, every model's
