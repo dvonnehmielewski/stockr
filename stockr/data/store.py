@@ -25,7 +25,9 @@ class Store:
         p = self.path(name)
         if not p.exists():
             return None
-        return pd.read_csv(p, index_col=0, parse_dates=True)
+        df = pd.read_csv(p, index_col=0, parse_dates=True)
+        df.index = pd.DatetimeIndex(df.index).as_unit("ns")
+        return df
 
     def get(self, name: str, fetch: Callable[[str], pd.DataFrame], start: str,
             refresh: bool = True) -> pd.DataFrame:

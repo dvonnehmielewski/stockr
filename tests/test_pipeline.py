@@ -175,3 +175,28 @@ def test_config_toml_override(tmp_path):
     p.write_text('[portfolio]\nnot_a_key = 1\n')
     with pytest.raises(KeyError):
         load_config(str(p))
+
+
+# ---------------- regressions from the first live run ----------------
+
+def test_asof_alignment_mixed_datetime_units():
+    """Cached CSVs come back as datetime64[s]/[us]; live data as [ns]. Must still join."""
+    idx = pd.DatetimeIndex(pd.bdate_range("2021-01-04", periods=10)).as_unit("ns")
+    s = pd.Series(np.arange(10.0), index=idx.as_unit("s"), name="x")
+    a = align_asof(idx, s, lag_bdays=1)
+    np.testing.assert_array_equal(a.values[1:], s.values[:-1])
+
+
+def test_store_roundtrip_then_align(tmp_path):
+    from stockr.data.store import Store
+    idx = pd.bdate_range("2021-01-04", periods=30)
+    st = Store(str(tmp_path))
+    st.get("fred_X", lambda start: pd.DataFrame({"X": np.arange(30.0)}, index=idx), "2021-01-01")
+    cached = st.read("fred_X")
+    a = align_asof(idx.as_unit("ns"), cached["X"], lag_bdays=1)
+    assert a.notna().sum() == 29
+
+
+def test_cli_exit_code_is_zero_on_success():
+    from stockr.cli import main
+    assert main(["quality", "--source", "csv"]) == 0

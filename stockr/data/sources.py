@@ -8,7 +8,7 @@ FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 
 
 def _naive_index(df: pd.DataFrame) -> pd.DataFrame:
-    idx = pd.to_datetime(df.index, utc=True).tz_convert(None).normalize()
+    idx = pd.to_datetime(df.index, utc=True).tz_convert(None).normalize().as_unit("ns")
     df.index = idx
     df.index.name = "Date"
     return df.sort_index()
