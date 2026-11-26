@@ -1,0 +1,5187 @@
+{
+  "meta": {
+    "sources": {
+      "prices": "yahoo:^GSPC",
+      "vix": "yahoo:^VIX",
+      "vix3m": "yahoo:^VIX3M",
+      "tnx": "yahoo:^TNX",
+      "irx": "yahoo:^IRX",
+      "baa10y": "fred:BAA10Y",
+      "hy_oas": "fred:BAMLH0A0HYM2",
+      "t10y3m": "fred:T10Y3M"
+    },
+    "rows": 9042,
+    "n_features": 58,
+    "features": [
+      "ret_1",
+      "ret_5",
+      "ret_21",
+      "ret_63",
+      "ret_126",
+      "ret_252",
+      "ret_12m_ex_1m",
+      "ma10_gap",
+      "ma50_gap",
+      "ma200_gap",
+      "ma50_ma200",
+      "drawdown_252",
+      "dist_low_252",
+      "rv_5",
+      "rv_21",
+      "rv_63",
+      "rv_1",
+      "ewma_vol",
+      "parkinson_21",
+      "garman_klass_21",
+      "semivol_down_21",
+      "vol_ratio_5_63",
+      "vol_of_vol_63",
+      "rv_21_z",
+      "log_rv_1",
+      "log_rv_5",
+      "log_rv_21",
+      "log_rv_63",
+      "risk_adj_mom_63",
+      "skew_63",
+      "kurt_63",
+      "rsi_14",
+      "macd_rel",
+      "macd_hist_rel",
+      "atr_14_rel",
+      "volume_z_63",
+      "volume_trend",
+      "dow",
+      "month_sin",
+      "month_cos",
+      "turn_of_month",
+      "vix",
+      "vix_z_252",
+      "vix_chg_5",
+      "vrp",
+      "vix_over_rv",
+      "vix_term",
+      "y10",
+      "y10_chg_21",
+      "curve_10y_3m_yahoo",
+      "curve_10y_3m",
+      "curve_chg_63",
+      "baa10y",
+      "baa10y_chg_21",
+      "baa10y_z_252",
+      "hy_oas",
+      "hy_oas_chg_21",
+      "hy_oas_z_252"
+    ],
+    "test_start": "2005-01-03",
+    "test_end": "2026-11-24",
+    "direction_primary": "hgb",
+    "vol_primary": "har",
+    "quality": {
+      "rows_in": 9294,
+      "rows_out": 9294,
+      "duplicate_dates": 0,
+      "nonpositive_prices": 0,
+      "open_imputed": 0,
+      "ohlc_repaired": 0,
+      "flat_bars": 0,
+      "volume_imputed": 1,
+      "stale_closes": 0,
+      "calendar_gaps": [
+        "2001-09-17"
+      ],
+      "extreme_moves": [
+        [
+          "2020-03-16",
+          -0.11984055240393413
+        ],
+        [
+          "2008-10-13",
+          0.11580036951513745
+        ],
+        [
+          "2025-04-09",
+          0.09515387644904921
+        ],
+        [
+          "2020-03-12",
+          -0.09511268097833599
+        ],
+        [
+          "2020-03-24",
+          0.09382773976227533
+        ],
+        [
+          "2020-03-13",
+          0.0928712497297178
+        ],
+        [
+          "2008-09-29",
+          -0.08806776221769647
+        ],
+        [
+          "2020-03-09",
+          -0.07596969747745137
+        ],
+        [
+          "2020-04-06",
+          0.0703313186527513
+        ],
+        [
+          "1997-10-27",
+          -0.06865683637945204
+        ],
+        [
+          "2011-08-08",
+          -0.06663446415643753
+        ],
+        [
+          "2020-03-26",
+          0.06241416330387705
+        ],
+        [
+          "2020-03-17",
+          0.059954849744024506
+        ],
+        [
+          "2025-04-04",
+          -0.059749605345531365
+        ],
+        [
+          "2020-03-18",
+          -0.051830762729157945
+        ],
+        [
+          "2020-03-11",
+          -0.04886844513127414
+        ],
+        [
+          "2018-02-05",
+          -0.04097922480422794
+        ],
+        [
+          "2018-02-08",
+          -0.03753641975808789
+        ],
+        [
+          "2018-03-26",
+          0.027157255761511997
+        ],
+        [
+          "2018-03-22",
+          -0.025162888405856808
+        ],
+        [
+          "2018-02-02",
+          -0.021208547923968712
+        ]
+      ]
+    }
+  },
+  "direction": {
+    "logit": {
+      "n": 5505,
+      "base_rate_up": 0.5875,
+      "always_up_accuracy": 0.5875,
+      "accuracy_at_0.5": 0.56,
+      "balanced_accuracy": 0.5004,
+      "roc_auc": 0.4944,
+      "brier": 0.2528,
+      "brier_climatology": 0.2423,
+      "log_loss": 0.7021,
+      "auc_bootstrap": {
+        "auc": 0.4944,
+        "ci95": [
+          0.4658,
+          0.5213
+        ],
+        "p_value_auc_le_0.5": 0.642
+      }
+    },
+    "rf": {
+      "n": 5505,
+      "base_rate_up": 0.5875,
+      "always_up_accuracy": 0.5875,
+      "accuracy_at_0.5": 0.5762,
+      "balanced_accuracy": 0.5003,
+      "roc_auc": 0.5129,
+      "brier": 0.2439,
+      "brier_climatology": 0.2423,
+      "log_loss": 0.6811,
+      "auc_bootstrap": {
+        "auc": 0.5129,
+        "ci95": [
+          0.4891,
+          0.5378
+        ],
+        "p_value_auc_le_0.5": 0.157
+      }
+    },
+    "hgb": {
+      "n": 5505,
+      "base_rate_up": 0.5875,
+      "always_up_accuracy": 0.5875,
+      "accuracy_at_0.5": 0.545,
+      "balanced_accuracy": 0.497,
+      "roc_auc": 0.4957,
+      "brier": 0.2557,
+      "brier_climatology": 0.2423,
+      "log_loss": 0.7077,
+      "auc_bootstrap": {
+        "auc": 0.4957,
+        "ci95": [
+          0.471,
+          0.5195
+        ],
+        "p_value_auc_le_0.5": 0.643
+      }
+    },
+    "xgb": {
+      "n": 5505,
+      "base_rate_up": 0.5875,
+      "always_up_accuracy": 0.5875,
+      "accuracy_at_0.5": 0.5508,
+      "balanced_accuracy": 0.496,
+      "roc_auc": 0.5027,
+      "brier": 0.2523,
+      "brier_climatology": 0.2423,
+      "log_loss": 0.6996,
+      "auc_bootstrap": {
+        "auc": 0.5027,
+        "ci95": [
+          0.4784,
+          0.5277
+        ],
+        "p_value_auc_le_0.5": 0.434
+      }
+    }
+  },
+  "volatility": {
+    "ewma": {
+      "n": 5489,
+      "mse_log": 0.16093,
+      "r2_oos_vs_baseline": 0.0,
+      "corr": 0.6671,
+      "qlike": 0.46531,
+      "qlike_baseline": 0.46531
+    },
+    "har": {
+      "n": 5489,
+      "mse_log": 0.14537,
+      "r2_oos_vs_baseline": 0.0967,
+      "corr": 0.659,
+      "qlike": 0.43916,
+      "qlike_baseline": 0.46531,
+      "dm_vs_ewma": {
+        "dm_stat": -2.679,
+        "p_value_two_sided": 0.00738
+      }
+    },
+    "ridge": {
+      "n": 5489,
+      "mse_log": 0.12739,
+      "r2_oos_vs_baseline": 0.2084,
+      "corr": 0.715,
+      "qlike": 0.42577,
+      "qlike_baseline": 0.46531,
+      "dm_vs_ewma": {
+        "dm_stat": -4.201,
+        "p_value_two_sided": 3e-05
+      }
+    },
+    "hgb_reg": {
+      "n": 5489,
+      "mse_log": 0.13047,
+      "r2_oos_vs_baseline": 0.1893,
+      "corr": 0.6985,
+      "qlike": 0.45041,
+      "qlike_baseline": 0.46531,
+      "dm_vs_ewma": {
+        "dm_stat": -3.229,
+        "p_value_two_sided": 0.00124
+      }
+    },
+    "xgb_reg": {
+      "n": 5489,
+      "mse_log": 0.13286,
+      "r2_oos_vs_baseline": 0.1744,
+      "corr": 0.6921,
+      "qlike": 0.46583,
+      "qlike_baseline": 0.46531,
+      "dm_vs_ewma": {
+        "dm_stat": -2.921,
+        "p_value_two_sided": 0.00349
+      }
+    }
+  },
+  "portfolio": {
+    "buy_hold": {
+      "cagr": 0.0852,
+      "ann_vol": 0.1901,
+      "sharpe": 0.525,
+      "sortino": 0.641,
+      "max_drawdown": -0.5678,
+      "calmar": 0.15,
+      "avg_weight": 1.0,
+      "annual_turnover": 0.05,
+      "total_return": 4.972
+    },
+    "direction": {
+      "cagr": 0.0394,
+      "ann_vol": 0.1636,
+      "sharpe": 0.318,
+      "sortino": 0.311,
+      "max_drawdown": -0.5252,
+      "calmar": 0.075,
+      "avg_weight": 0.562,
+      "annual_turnover": 37.01,
+      "total_return": 1.33,
+      "sharpe_vs_buy_hold": {
+        "sharpe_diff": -0.207,
+        "ci95": [
+          -0.4,
+          0.013
+        ],
+        "p_value_diff_le_0": 0.981
+      }
+    },
+    "vol_target": {
+      "cagr": 0.0875,
+      "ann_vol": 0.1594,
+      "sharpe": 0.606,
+      "sortino": 0.805,
+      "max_drawdown": -0.4197,
+      "calmar": 0.209,
+      "avg_weight": 1.132,
+      "annual_turnover": 9.55,
+      "total_return": 5.262,
+      "sharpe_vs_buy_hold": {
+        "sharpe_diff": 0.081,
+        "ci95": [
+          -0.074,
+          0.241
+        ],
+        "p_value_diff_le_0": 0.14
+      }
+    },
+    "vol_target_tilt": {
+      "cagr": 0.0659,
+      "ann_vol": 0.1377,
+      "sharpe": 0.533,
+      "sortino": 0.666,
+      "max_drawdown": -0.3865,
+      "calmar": 0.171,
+      "avg_weight": 0.869,
+      "annual_turnover": 28.24,
+      "total_return": 3.037,
+      "sharpe_vs_buy_hold": {
+        "sharpe_diff": 0.007,
+        "ci95": [
+          -0.177,
+          0.179
+        ],
+        "p_value_diff_le_0": 0.414
+      }
+    }
+  },
+  "explain": {
+    "clf:hgb": {
+      "params": {
+        "max_depth": 2,
+        "max_iter": 150
+      },
+      "method": "mean_abs_shap",
+      "top": {
+        "rv_21_z": 0.05205,
+        "month_cos": 0.03963,
+        "y10": 0.03897,
+        "ret_5": 0.03801,
+        "curve_10y_3m": 0.03698,
+        "kurt_63": 0.03571,
+        "ma200_gap": 0.02611,
+        "ret_12m_ex_1m": 0.02594,
+        "vix_chg_5": 0.02267,
+        "ret_252": 0.0196,
+        "drawdown_252": 0.01316,
+        "ewma_vol": 0.01258,
+        "vix_z_252": 0.01226,
+        "curve_chg_63": 0.01173,
+        "baa10y_chg_21": 0.01084
+      }
+    },
+    "reg:hgb": {
+      "params": {
+        "max_depth": 2
+      },
+      "method": "mean_abs_shap",
+      "top": {
+        "vix": 0.1765,
+        "drawdown_252": 0.02979,
+        "rv_63": 0.02907,
+        "atr_14_rel": 0.02148,
+        "kurt_63": 0.01785,
+        "ma50_ma200": 0.01473,
+        "vix_term": 0.01443,
+        "skew_63": 0.0122,
+        "ma200_gap": 0.0108,
+        "ret_12m_ex_1m": 0.01026,
+        "semivol_down_21": 0.01007,
+        "curve_10y_3m": 0.00956,
+        "baa10y_z_252": 0.00956,
+        "baa10y": 0.00933,
+        "macd_hist_rel": 0.00894
+      }
+    }
+  },
+  "blocks": {
+    "direction": {
+      "logit": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-23",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3527,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-24",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3653,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-12-22",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3779,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-26",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3905,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-12-22",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4031,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5266
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-27",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4157,
+          "n_features": 54,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5266
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-26",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4283,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5266
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-26",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4409,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5266
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-24",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4535,
+          "n_features": 55,
+          "params": {
+            "C": 1.0
+          },
+          "cv_score": 0.5392
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-26",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4661,
+          "n_features": 55,
+          "params": {
+            "C": 1.0
+          },
+          "cv_score": 0.5392
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-24",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4787,
+          "n_features": 55,
+          "params": {
+            "C": 1.0
+          },
+          "cv_score": 0.5392
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-28",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4913,
+          "n_features": 55,
+          "params": {
+            "C": 1.0
+          },
+          "cv_score": 0.5392
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-27",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5039,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5136
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-27",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5165,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5136
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-23",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5291,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5136
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-26",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5417,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5136
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-27",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5543,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5014
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-28",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5669,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5014
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-27",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5795,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5014
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-30",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5921,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5014
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-29",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6047,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5053
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-30",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6173,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5053
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-29",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6299,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5053
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-29",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6425,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5053
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-28",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6551,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5196
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-29",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6677,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5196
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-28",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6803,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5196
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-29",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6929,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5196
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-31",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7055,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.507
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-07-02",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7181,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.507
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-31",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7307,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.507
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-07-01",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7433,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.507
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-30",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7559,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5064
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-07-01",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7685,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5064
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-30",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7811,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5064
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-07-01",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7937,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5064
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-30",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8063,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5088
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-07-05",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8189,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5088
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-01-03",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8315,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5088
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-07-05",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8441,
+          "n_features": 55,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5088
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-01-03",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8567,
+          "n_features": 57,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-07-09",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8693,
+          "n_features": 58,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-01-07",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8819,
+          "n_features": 58,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-07-10",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8945,
+          "n_features": 58,
+          "params": {
+            "C": 0.01
+          },
+          "cv_score": 0.5186
+        }
+      ],
+      "rf": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-23",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3527,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5382
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-24",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3653,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5382
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-12-22",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3779,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5382
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-26",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3905,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5382
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-12-22",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4031,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5282
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-27",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4157,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5282
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-26",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4283,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5282
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-26",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4409,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5282
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-24",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4535,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5325
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-26",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4661,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5325
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-24",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4787,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5325
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-28",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4913,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5325
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-27",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5039,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5114
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-27",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5165,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5114
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-23",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5291,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5114
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-26",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5417,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5114
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-27",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5543,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.514
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-28",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5669,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.514
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-27",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5795,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.514
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-30",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5921,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.514
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-29",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6047,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5044
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-30",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6173,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5044
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-29",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6299,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5044
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-29",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6425,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5044
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-28",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6551,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5123
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-29",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6677,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5123
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-28",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6803,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5123
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-29",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6929,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5123
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-31",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7055,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5143
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-07-02",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7181,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5143
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-31",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7307,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5143
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-07-01",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7433,
+          "n_features": 55,
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 50
+          },
+          "cv_score": 0.5143
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-30",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7559,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5133
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-07-01",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7685,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5133
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-30",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7811,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5133
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-07-01",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7937,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5133
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-30",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8063,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5191
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-07-05",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8189,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5191
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-01-03",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8315,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5191
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-07-05",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8441,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5191
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-01-03",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8567,
+          "n_features": 57,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5245
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-07-09",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8693,
+          "n_features": 58,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5245
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-01-07",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8819,
+          "n_features": 58,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5245
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-07-10",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8945,
+          "n_features": 58,
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 100
+          },
+          "cv_score": 0.5245
+        }
+      ],
+      "hgb": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-23",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3527,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5528
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-24",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3653,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5528
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-12-22",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3779,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5528
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-26",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3905,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5528
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-12-22",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4031,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5378
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-27",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4157,
+          "n_features": 54,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5378
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-26",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4283,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5378
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-26",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4409,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5378
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-24",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4535,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5319
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-26",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4661,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5319
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-24",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4787,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5319
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-28",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4913,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5319
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-27",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5039,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5226
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-27",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5165,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5226
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-23",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5291,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5226
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-26",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5417,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5226
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-27",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5543,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.502
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-28",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5669,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.502
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-27",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5795,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.502
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-30",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5921,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.502
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-29",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6047,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-30",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6173,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-29",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6299,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-29",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6425,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-28",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6551,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5102
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-29",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6677,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5102
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-28",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6803,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5102
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-29",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6929,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5102
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-31",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7055,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-07-02",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7181,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-31",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7307,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-07-01",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7433,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-30",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7559,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5215
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-07-01",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7685,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5215
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-30",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7811,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5215
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-07-01",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7937,
+          "n_features": 55,
+          "params": {
+            "max_depth": 4,
+            "max_iter": 300,
+            "learning_rate": 0.02
+          },
+          "cv_score": 0.5215
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-30",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8063,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "max_iter": 200
+          },
+          "cv_score": 0.5104
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-07-05",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8189,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "max_iter": 200
+          },
+          "cv_score": 0.5104
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-01-03",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8315,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "max_iter": 200
+          },
+          "cv_score": 0.5104
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-07-05",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8441,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "max_iter": 200
+          },
+          "cv_score": 0.5104
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-01-03",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8567,
+          "n_features": 57,
+          "params": {
+            "max_depth": 2,
+            "max_iter": 150
+          },
+          "cv_score": 0.5222
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-07-09",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8693,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2,
+            "max_iter": 150
+          },
+          "cv_score": 0.5222
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-01-07",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8819,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2,
+            "max_iter": 150
+          },
+          "cv_score": 0.5222
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-07-10",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8945,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2,
+            "max_iter": 150
+          },
+          "cv_score": 0.5222
+        }
+      ],
+      "xgb": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-23",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3527,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5588
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-24",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3653,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5588
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-12-22",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3779,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5588
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-26",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3905,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5588
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-12-22",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4031,
+          "n_features": 54,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5359
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-27",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4157,
+          "n_features": 54,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5359
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-26",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4283,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5359
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-26",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4409,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5359
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-24",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4535,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5259
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-26",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4661,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5259
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-24",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4787,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5259
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-28",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4913,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5259
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-27",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5039,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-27",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5165,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-23",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5291,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-26",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5417,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-27",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5543,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-28",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5669,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-27",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5795,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-30",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5921,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-29",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6047,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-30",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6173,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-29",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6299,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-29",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6425,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-28",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6551,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5086
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-29",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6677,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5086
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-28",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6803,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5086
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-29",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6929,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5086
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-31",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7055,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-07-02",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7181,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-31",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7307,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-07-01",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7433,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5059
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-30",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7559,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5094
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-07-01",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7685,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5094
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-30",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7811,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5094
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-07-01",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7937,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5094
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-30",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8063,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-07-05",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8189,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-01-03",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8315,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-07-05",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8441,
+          "n_features": 55,
+          "params": {
+            "max_depth": 3,
+            "min_child_weight": 50
+          },
+          "cv_score": 0.5122
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-01-03",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8567,
+          "n_features": 57,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5167
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-07-09",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8693,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5167
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-01-07",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8819,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5167
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-07-10",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8945,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": 0.5167
+        }
+      ]
+    },
+    "volatility": {
+      "ewma": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-01",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3511,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-02",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3637,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-11-30",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3763,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-02",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3889,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-11-30",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4015,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-05",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4141,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-03",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4267,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-04",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4393,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-02",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4519,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-04",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4645,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-02",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4771,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-04",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4897,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-02",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5023,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-03",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5149,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-01",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5275,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-04",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5401,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-04",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5527,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-06",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5653,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-04",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5779,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-06",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5905,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-04",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6031,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-08",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6157,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-04",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6283,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-07",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6409,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-05",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6535,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-07",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6661,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-05",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6787,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-07",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6913,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-06",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7039,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-06-10",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7165,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-06",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7291,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-06-09",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7417,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-07",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7543,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-06-09",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7669,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-07",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7795,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-06-08",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7921,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-07",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8047,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-06-09",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8173,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-12-08",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8299,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-06-11",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8425,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-12-10",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8551,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-06-13",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8677,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-12-12",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8803,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-06-16",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8929,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        }
+      ],
+      "har": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-01",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3511,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-02",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3637,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-11-30",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3763,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-02",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3889,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-11-30",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4015,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-05",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4141,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-03",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4267,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-04",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4393,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-02",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4519,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-04",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4645,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-02",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4771,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-04",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4897,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-02",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5023,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-03",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5149,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-01",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5275,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-04",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5401,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-04",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5527,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-06",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5653,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-04",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5779,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-06",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5905,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-04",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6031,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-08",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6157,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-04",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6283,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-07",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6409,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-05",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6535,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-07",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6661,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-05",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6787,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-07",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6913,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-06",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7039,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-06-10",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7165,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-06",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7291,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-06-09",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7417,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-07",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7543,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-06-09",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7669,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-07",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7795,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-06-08",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7921,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-07",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8047,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-06-09",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8173,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-12-08",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8299,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-06-11",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8425,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-12-10",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8551,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-06-13",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8677,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-12-12",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8803,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-06-16",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8929,
+          "n_features": 58,
+          "params": {},
+          "cv_score": NaN
+        }
+      ],
+      "ridge": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-01",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3511,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0764
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-02",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3637,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0764
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-11-30",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3763,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0764
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-02",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3889,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0764
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-11-30",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4015,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0872
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-05",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4141,
+          "n_features": 54,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0872
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-03",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4267,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0872
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-04",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4393,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0872
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-02",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4519,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0958
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-04",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4645,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0958
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-02",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4771,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0958
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-04",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4897,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.0958
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-02",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5023,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.0894
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-03",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5149,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.0894
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-01",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5275,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.0894
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-04",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5401,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.0894
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-04",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5527,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1021
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-06",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5653,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1021
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-04",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5779,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1021
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-06",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5905,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1021
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-04",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6031,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-08",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6157,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-04",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6283,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-07",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6409,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1134
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-05",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6535,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1283
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-07",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6661,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1283
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-05",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6787,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1283
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-07",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6913,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1283
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-06",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7039,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1309
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-06-10",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7165,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1309
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-06",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7291,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1309
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-06-09",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7417,
+          "n_features": 55,
+          "params": {
+            "alpha": 100.0
+          },
+          "cv_score": -0.1309
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-07",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7543,
+          "n_features": 55,
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_score": -0.119
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-06-09",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7669,
+          "n_features": 55,
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_score": -0.119
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-07",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7795,
+          "n_features": 55,
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_score": -0.119
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-06-08",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7921,
+          "n_features": 55,
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_score": -0.119
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-07",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8047,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1121
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-06-09",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8173,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1121
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-12-08",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8299,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1121
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-06-11",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8425,
+          "n_features": 55,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.1121
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-12-10",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8551,
+          "n_features": 56,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-06-13",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8677,
+          "n_features": 58,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-12-12",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8803,
+          "n_features": 58,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-06-16",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8929,
+          "n_features": 58,
+          "params": {
+            "alpha": 10.0
+          },
+          "cv_score": -0.113
+        }
+      ],
+      "hgb_reg": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-01",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3511,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0766
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-02",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3637,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0766
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-11-30",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3763,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0766
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-02",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3889,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0766
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-11-30",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4015,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0688
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-05",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4141,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0688
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-03",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4267,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0688
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-04",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4393,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0688
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-02",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4519,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-04",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4645,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-02",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4771,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-04",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4897,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1125
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-02",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5023,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1101
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-03",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5149,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1101
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-01",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5275,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1101
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-04",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5401,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1101
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-04",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5527,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1098
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-06",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5653,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1098
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-04",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5779,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1098
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-06",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5905,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1098
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-04",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6031,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.112
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-08",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6157,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.112
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-04",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6283,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.112
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-07",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6409,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.112
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-05",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6535,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1159
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-07",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6661,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1159
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-05",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6787,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1159
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-07",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6913,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1159
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-06",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7039,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1192
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-06-10",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7165,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1192
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-06",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7291,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1192
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-06-09",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7417,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1192
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-07",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7543,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1418
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-06-09",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7669,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1418
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-07",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7795,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1418
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-06-08",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7921,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1418
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-07",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8047,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1254
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-06-09",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8173,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1254
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-12-08",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8299,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1254
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-06-11",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8425,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1254
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-12-10",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8551,
+          "n_features": 56,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1193
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-06-13",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8677,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1193
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-12-12",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8803,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1193
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-06-16",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8929,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1193
+        }
+      ],
+      "xgb_reg": [
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2004-12-01",
+          "test_start": "2005-01-03",
+          "test_end": "2005-07-01",
+          "n_train": 3511,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.078
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-06-02",
+          "test_start": "2005-07-05",
+          "test_end": "2005-12-30",
+          "n_train": 3637,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.078
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2005-11-30",
+          "test_start": "2006-01-03",
+          "test_end": "2006-07-03",
+          "n_train": 3763,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.078
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-06-02",
+          "test_start": "2006-07-05",
+          "test_end": "2007-01-03",
+          "n_train": 3889,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.078
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2006-11-30",
+          "test_start": "2007-01-04",
+          "test_end": "2007-07-05",
+          "n_train": 4015,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0728
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-06-05",
+          "test_start": "2007-07-06",
+          "test_end": "2008-01-03",
+          "n_train": 4141,
+          "n_features": 54,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0728
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2007-12-03",
+          "test_start": "2008-01-04",
+          "test_end": "2008-07-03",
+          "n_train": 4267,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0728
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-06-04",
+          "test_start": "2008-07-07",
+          "test_end": "2009-01-02",
+          "n_train": 4393,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.0728
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2008-12-02",
+          "test_start": "2009-01-05",
+          "test_end": "2009-07-06",
+          "n_train": 4519,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1117
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-06-04",
+          "test_start": "2009-07-07",
+          "test_end": "2010-01-04",
+          "n_train": 4645,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1117
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2009-12-02",
+          "test_start": "2010-01-05",
+          "test_end": "2010-07-06",
+          "n_train": 4771,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1117
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-06-04",
+          "test_start": "2010-07-07",
+          "test_end": "2011-01-03",
+          "n_train": 4897,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1117
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2010-12-02",
+          "test_start": "2011-01-04",
+          "test_end": "2011-07-05",
+          "n_train": 5023,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-06-03",
+          "test_start": "2011-07-06",
+          "test_end": "2012-01-03",
+          "n_train": 5149,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2011-12-01",
+          "test_start": "2012-01-04",
+          "test_end": "2012-07-03",
+          "n_train": 5275,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-06-04",
+          "test_start": "2012-07-05",
+          "test_end": "2013-01-04",
+          "n_train": 5401,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1068
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2012-12-04",
+          "test_start": "2013-01-07",
+          "test_end": "2013-07-08",
+          "n_train": 5527,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.111
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-06-06",
+          "test_start": "2013-07-09",
+          "test_end": "2014-01-06",
+          "n_train": 5653,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.111
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2013-12-04",
+          "test_start": "2014-01-07",
+          "test_end": "2014-07-08",
+          "n_train": 5779,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.111
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-06-06",
+          "test_start": "2014-07-09",
+          "test_end": "2015-01-06",
+          "n_train": 5905,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.111
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2014-12-04",
+          "test_start": "2015-01-07",
+          "test_end": "2015-07-08",
+          "n_train": 6031,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-06-08",
+          "test_start": "2015-07-09",
+          "test_end": "2016-01-06",
+          "n_train": 6157,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2015-12-04",
+          "test_start": "2016-01-07",
+          "test_end": "2016-07-07",
+          "n_train": 6283,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-06-07",
+          "test_start": "2016-07-08",
+          "test_end": "2017-01-05",
+          "n_train": 6409,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1113
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2016-12-05",
+          "test_start": "2017-01-06",
+          "test_end": "2017-07-07",
+          "n_train": 6535,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1135
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-06-07",
+          "test_start": "2017-07-10",
+          "test_end": "2018-01-05",
+          "n_train": 6661,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1135
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2017-12-05",
+          "test_start": "2018-01-08",
+          "test_end": "2018-07-09",
+          "n_train": 6787,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1135
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-06-07",
+          "test_start": "2018-07-10",
+          "test_end": "2019-01-08",
+          "n_train": 6913,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1135
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2018-12-06",
+          "test_start": "2019-01-09",
+          "test_end": "2019-07-10",
+          "n_train": 7039,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.124
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-06-10",
+          "test_start": "2019-07-11",
+          "test_end": "2020-01-08",
+          "n_train": 7165,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.124
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2019-12-06",
+          "test_start": "2020-01-09",
+          "test_end": "2020-07-09",
+          "n_train": 7291,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.124
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-06-09",
+          "test_start": "2020-07-10",
+          "test_end": "2021-01-07",
+          "n_train": 7417,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.124
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2020-12-07",
+          "test_start": "2021-01-08",
+          "test_end": "2021-07-09",
+          "n_train": 7543,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1448
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-06-09",
+          "test_start": "2021-07-12",
+          "test_end": "2022-01-06",
+          "n_train": 7669,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1448
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2021-12-07",
+          "test_start": "2022-01-07",
+          "test_end": "2022-07-11",
+          "n_train": 7795,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1448
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-06-08",
+          "test_start": "2022-07-12",
+          "test_end": "2023-01-09",
+          "n_train": 7921,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1448
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2022-12-07",
+          "test_start": "2023-01-10",
+          "test_end": "2023-07-12",
+          "n_train": 8047,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1327
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-06-09",
+          "test_start": "2023-07-13",
+          "test_end": "2024-01-10",
+          "n_train": 8173,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1327
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2023-12-08",
+          "test_start": "2024-01-11",
+          "test_end": "2024-07-12",
+          "n_train": 8299,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1327
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-06-11",
+          "test_start": "2024-07-15",
+          "test_end": "2025-01-13",
+          "n_train": 8425,
+          "n_features": 55,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1327
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2024-12-10",
+          "test_start": "2025-01-14",
+          "test_end": "2025-07-16",
+          "n_train": 8551,
+          "n_features": 56,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1238
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-06-13",
+          "test_start": "2025-07-17",
+          "test_end": "2026-01-14",
+          "n_train": 8677,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1238
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2025-12-12",
+          "test_start": "2026-01-15",
+          "test_end": "2026-07-17",
+          "n_train": 8803,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1238
+        },
+        {
+          "train_start": "1990-12-31",
+          "train_end": "2026-06-16",
+          "test_start": "2026-07-20",
+          "test_end": "2026-11-25",
+          "n_train": 8929,
+          "n_features": 58,
+          "params": {
+            "max_depth": 2
+          },
+          "cv_score": -0.1238
+        }
+      ]
+    }
+  }
+}
